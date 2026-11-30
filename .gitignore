@@ -1,0 +1,5 @@
+# 설치하면 만들어지는 것 · 내 PC 기록은 올리지 않는다
+host/.venv/
+host/host.log*
+__pycache__/
+*.pyc

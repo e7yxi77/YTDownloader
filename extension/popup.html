@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>YT Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon32.png" alt="" width="18" height="18">
+    <h1>YT Downloader</h1>
+    <span id="host-status" class="pill" data-state="unknown">확인 중</span>
+  </header>
+
+  <div id="host-banner" class="banner" hidden></div>
+
+  <section id="video" class="video" hidden>
+    <img id="thumb" class="thumb" alt="">
+    <div class="meta">
+      <p id="video-title" class="video-title"></p>
+      <p id="video-sub" class="video-sub"></p>
+    </div>
+  </section>
+  <section id="no-video" class="empty" hidden>
+    YouTube 영상 페이지에서 아이콘을 눌러주세요.
+  </section>
+
+  <section id="options" class="options">
+    <div class="group-label">영상</div>
+    <div class="chips" role="radiogroup" aria-label="화질">
+      <button class="chip" data-q="best" role="radio">최고 화질</button>
+      <button class="chip" data-q="1080" role="radio">1080p</button>
+      <button class="chip" data-q="720" role="radio">720p</button>
+      <button class="chip" data-q="480" role="radio">480p</button>
+      <button class="chip" data-q="360" role="radio">360p</button>
+    </div>
+    <div class="group-label">오디오만</div>
+    <div class="chips" role="radiogroup" aria-label="오디오">
+      <button class="chip" data-q="mp3" role="radio">MP3</button>
+      <button class="chip" data-q="m4a" role="radio">M4A (원음)</button>
+    </div>
+    <button id="download" class="primary" disabled>다운로드</button>
+  </section>
+
+  <section id="jobs-section" class="jobs-section" hidden>
+    <div class="section-head">
+      <span>다운로드 목록</span>
+      <button id="clear" class="link">끝난 항목 지우기</button>
+    </div>
+    <ul id="jobs" class="jobs"></ul>
+  </section>
+
+  <footer class="settings">
+    <div class="row">
+      <span class="k">저장 위치</span>
+      <button id="open-dir" class="v path link-plain" title="폴더 열기"></button>
+      <button id="choose-dir" class="link">변경</button>
+    </div>
+    <label class="row toggle">
+      <input type="checkbox" id="use-account">
+      <span class="k">내 계정으로 받기</span>
+      <span id="account-state" class="v hint"></span>
+    </label>
+    <p class="note">멤버십 전용, Premium 고비트레이트, 연령 제한 영상에 필요합니다. Chrome에 로그인된 YouTube 세션을 다운로드할 때만 사용합니다.</p>
+    <div class="row">
+      <span class="k">yt-dlp</span>
+      <span id="ytdlp-ver" class="v"></span>
+      <button id="update" class="link">업데이트</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <template id="job-template">
+    <li class="job">
+      <div class="job-head">
+        <span class="job-title"></span>
+        <span class="badge quality"></span>
+        <button class="icon-btn job-cancel" title="취소" aria-label="취소">✕</button>
+        <button class="icon-btn job-remove" title="목록에서 지우기" aria-label="목록에서 지우기">✕</button>
+      </div>
+      <div class="bar"><div class="fill"></div></div>
+      <div class="job-foot">
+        <span class="job-status"></span>
+        <span class="badge premium" hidden>Premium</span>
+        <span class="badge account" hidden title="내 계정으로 받음">계정</span>
+        <button class="link job-reveal" hidden>폴더에서 보기</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="popup.js"></script>
+</body>
+</html>
